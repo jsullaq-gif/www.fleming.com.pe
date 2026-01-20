@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Fleming - Preparación Universitaria UNSA 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafd;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-img {
+            height: 90px;
+            width: auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.85), rgba(30, 60, 114, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #333;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Sección Principal */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            flex: 1;
+            min-width: 300px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .result-card {
+            border-top: 5px solid #1e3c72;
+        }
+        
+        .student-info {
+            border-top: 5px solid #2a5298;
+        }
+        
+        .academy-info {
+            border-top: 5px solid #4a6fa5;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4ff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+        }
+        
+        .student-name {
+            font-size: 2.2rem;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .student-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .detail-value {
+            font-weight: 700;
+            color: #1e3c72;
+        }
+        
+        .highlight-date {
+            background-color: #e8f4ff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #1e3c72;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+        
+        .score-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(#4CAF50 0% 76.25%, #f0f0f0 76.25% 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.2);
+        }
+        
+        .score-inner {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .score-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1e3c72;
+            line-height: 1;
+        }
+        
+        .score-label {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .score-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .percentage {
+            color: #4CAF50;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3);
+        }
+        
+        .exam-date-badge {
+            display: inline-block;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(30, 60, 114, 0.3);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        .academy-description {
+            margin-top: 20px;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: #f0f7ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .contact-item i {
+            color: #1e3c72;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .date-reminder {
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .date-reminder p {
+            margin-bottom: 8px;
+        }
+        
+        .date-reminder i {
+            color: #4CAF50;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Logo destacado de la academia */
+        .academy-logo-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #003d7a 0%, #1e3c72 50%, #2a5298 100%);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .academy-logo-img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.3));
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a3463 0%, #1e3c72 100%);
+            color: white;
+            padding: 50px 0 20px;
+            border-radius: 30px 30px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-logo-img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #FFD700;
+        }
+        
+        .footer-contact h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: #FFD700;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            nav a {
+                display: block;
+                text-align: center;
+                padding: 12px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .student-name {
+                font-size: 1.8rem;
+            }
+            
+            .score-circle {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .score-inner {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .logo-img {
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo-section">
+                    <!-- Logo real de Academia Fleming -->
+                    <img src="fleming.png" alt="Academia Fleming" class="logo-img">
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#inicio" class="active">Inicio</a></li>
+                        <li><a href="#resultados">Resultados</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h2>Preparación Universitaria de Excelencia 2026</h2>
+            <p>Somos la academia líder en preparación para el ingreso a la UNSA y otras universidades nacionales. Con más de 18 años de experiencia y métodos de enseñanza innovadores para el ciclo 2026.</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <!-- Resultados del Estudiante -->
+        <div class="main-content" id="resultados">
+            <div class="card result-card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Resultado del Examen de Ranking 2026</h2>
+                
+                <div class="exam-date-badge">
+                    <i class="fas fa-calendar-alt"></i> Examen rendido: 18 de Enero, 2026
+                </div>
+                
+                <div class="score-container">
+                    <div class="score-circle">
+                        <div class="score-inner">
+                            <div class="score-value">61/80</div>
+                            <div class="score-label">Aciertos</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="score-text">
+                    <p>Has obtenido <span class="percentage">76.25%</span> de respuestas correctas</p>
+                    <div class="rank-badge">PUESTO: TOP 10% - CICLO 2026</div>
+                </div>
+                
+                <div class="student-name">José Daniel Sulla Quispe</div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Total de preguntas:</span>
+                    <span class="detail-value">80</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Aciertos:</span>
+                    <span class="detail-value">61</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Porcentaje:</span>
+                    <span class="detail-value">76.25%</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Fecha del examen:</span>
+                    <span class="detail-value highlight-date">18 de Enero, 2026</span>
+                </div>
+            </div>
+            
+            <div class="card student-info">
+                <h2 class="card-title"><i class="fas fa-user-graduate"></i> Información del Estudiante 2026</h2>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Número de estudiante:</span>
+                    <span class="detail-value">76156814</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Categoría:</span>
+                    <span class="detail-value">Examen de Ranking 2026</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Nivel Académico:</span>
+                    <span class="detail-value">Preuniversitario 2026</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Área de Especialización:</span>
+                    <span class="detail-value">Ciencias y Letras</span>
+                </div>
+                
+                <div class="student-detail">
+                    <span class="detail-label">Rendimiento:</span>
+                    <span class="detail-value">Destacado</span>
+                </div>
+                
+                <div class="date-reminder">
+                    <p><i class="fas fa-info-circle"></i> <strong>Información importante:</strong></p>
+                    <p>Este examen fue rendido el día <strong>18 de Enero de 2026</strong>. Los resultados son preliminares y serán validados oficialmente en un plazo máximo de 5 días hábiles.</p>
+                </div>
+                
+                <div class="score-text" style="margin-top: 25px;">
+                    <p><i class="fas fa-award" style="color: #FFD700;"></i> <strong>Felicitaciones José Daniel</strong></p>
+                    <p style="margin-top: 10px; font-size: 1.1rem;">Tu resultado del examen rendido el <strong>18 de enero de 2026</strong> demuestra un excelente desempeño en el examen de ranking. Continúa con tu dedicación y esfuerzo para mantener este alto nivel académico.</p>
+                </div>
+            </div>
+            
+            <div class="card academy-info">
+                <h2 class="card-title"><i class="fas fa-university"></i> Academia Fleming 2026</h2>
+                
+                <!-- Logo destacado de la academia -->
+                <div class="academy-logo-section">
+                    <img src="fleming.png" alt="Academia Fleming - Hace fácil tu ingreso" class="academy-logo-img">
+                </div>
+                
+                <div class="academy-description">
+                    <p>La Academia Fleming es una institución educativa líder en preparación preuniversitaria, con más de 18 años de experiencia formando a los mejores estudiantes para el ingreso a la UNSA y otras universidades de prestigio.</p>
+                    
+                    <p>Nuestro programa de ranking 2026 evalúa las competencias académicas en diversas áreas del conocimiento, permitiendo identificar el potencial y las áreas de mejora de cada estudiante.</p>
+                    
+                    <p>El examen de ranking consta de 80 preguntas de selección múltiple que abarcan las áreas de Matemáticas, Ciencias, Lenguaje y Razonamiento Verbal, actualizadas para el proceso de admisión 2026.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Calle Santa Catalina 508, Arequipa, Perú</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@academiafleming.edu.pe</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span>www.academiafleming2026.edu.pe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="fleming.png" alt="Academia Fleming" class="footer-logo-img">
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#resultados">Resultados 2026</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Programas Académicos 2026</h4>
+                    <ul>
+                        <li><a href="#">Ciclo Regular UNSA 2026</a></li>
+                        <li><a href="#">Ciclo Intensivo 2026</a></li>
+                        <li><a href="#">Preparación Virtual 2026</a></li>
+                        <li><a href="#">Simulacros 2026</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contacto 2026</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Santa Catalina 508, Arequipa, Perú</p>
+                    <p><i class="fas fa-envelope"></i> contacto2026@academiafleming.edu.pe</p>
+                    <p><i class="fas fa-globe"></i> www.academiafleming2026.edu.pe</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 Academia Fleming - Todos los derechos reservados. | Resultado generado automáticamente. Este documento es válido como constancia de rendimiento académico.</p>
+                <p style="margin-top: 10px; font-style: italic;">Fecha de publicación de resultados: 19 de Enero, 2026 (1 día después del examen rendido el 18/01/2026)</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+                if (mainNav.classList.contains('active')) {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        }
+        
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Animación para el círculo de puntuación
+        document.addEventListener('DOMContentLoaded', function() {
+            const scoreCircle = document.querySelector('.score-circle');
+            if (scoreCircle) {
+                scoreCircle.style.opacity = '0';
+                scoreCircle.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    scoreCircle.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    scoreCircle.style.opacity = '1';
+                    scoreCircle.style.transform = 'scale(1)';
+                }, 300);
+            }
+            
+            // Efecto de aparición para las tarjetas
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 200));
+            });
+            
+            // Navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
